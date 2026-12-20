@@ -1,3 +1,4 @@
+let HOT='#d4ff3a';
 // Muñeco animado: esqueleto con ángulos reales. 0° = derecha, 90° = abajo, -90° = arriba.
 const L={torso:92,thigh:72,shin:70,up:46,fore:44};
 const rad=a=>a*Math.PI/180,deg=a=>a*180/Math.PI;
@@ -35,7 +36,7 @@ const f=n=>n.toFixed(1);
 function cap(a,r1,b,r2,fill){const g=rad(dirTo(a,b)),n=[-Math.sin(g),Math.cos(g)];
   return`<path fill="${fill}" d="M${f(a[0]+n[0]*r1)} ${f(a[1]+n[1]*r1)}L${f(b[0]+n[0]*r2)} ${f(b[1]+n[1]*r2)}A${r2} ${r2} 0 0 0 ${f(b[0]-n[0]*r2)} ${f(b[1]-n[1]*r2)}L${f(a[0]-n[0]*r1)} ${f(a[1]-n[1]*r1)}A${r1} ${r1} 0 0 0 ${f(a[0]+n[0]*r1)} ${f(a[1]+n[1]*r1)}Z"/>`}
 const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
-const SK='#d99a6c',SK2='#a86d47',TOP='#ffffff',SH='#56565c',SH2='#3d3d42',HOT='#d4ff3a',HAIR='#2a1712';
+const SK='#d99a6c',SK2='#a86d47',TOP='#ffffff',SH='#56565c',SH2='#3d3d42',HAIR='#2a1712';
 const shoe=(p,a,c)=>`<g transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f(a)})"><path fill="${c}" d="M-9-7Q-11 6-10 10H27Q31 10 29 5 26-1 15-3L8-8Z"/><path fill="#e8e8e8" d="M-10 7H29V10H-10Z"/></g>`;
 function leg(h,k,a,fo,far){const s=far?SK2:SK,c=far?SH2:SH;return cap(k,11.5,a,7,s)+cap(h,17,k,11.5,s)+cap(h,18,lerp(h,k,.55),15.5,c)+shoe(a,fo,far?'#b9b9bd':'#fff')}
 const arm=(s,e,w,far)=>cap(e,8,w,6,far?SK2:SK)+cap(s,10.5,e,8,far?SK2:SK)+`<circle cx="${f(w[0])}" cy="${f(w[1])}" r="7.5" fill="${far?SK2:SK}"/>`;
@@ -107,3 +108,4 @@ function drawFront(ex,k,o){const p=pose(ex,k,o.bad),sc=ex.seat?.3:1,cx=180,m=ex.
 const draw=(ex,k,o={})=>(ex.front?drawFront:drawSide)(ex,k,o);
 // movimiento: baja, pausa corta, vuelve, pausa corta
 function phase(ms,ex){if(ex.iso)return 1;const T=ex.ms||2800,u=(ms%T)/T,e=x=>x*x*(3-2*x);return u<.42?e(u/.42):u<.52?1:u<.92?1-e((u-.52)/.4):0}
+
