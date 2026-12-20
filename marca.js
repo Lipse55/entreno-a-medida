@@ -2,7 +2,7 @@
 const COLORES=['#d4ff3a','#39d5ff','#ff8a1f','#ff5fa8','#ffd21f','#2ee87a','#b69cff','#f2f2f2'];
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04?v/12.9:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')&&lum(c)>.3;
-function aplicarMarca(){const M=S.id||{},m=M.marca,c=okColor(m&&m.c)?m.c:'#d4ff3a';document.documentElement.style.setProperty('--lima',c);HOT=c;
+function aplicarMarca(){const M=S.id||{},m=M.marca,c=okColor(m&&m.c)?m.c:'#d4ff3a';document.documentElement.style.setProperty('--lima',c);try{HOT=c}catch(e){}
   const lg=$('lg');if(lg){lg.hidden=!(m&&m.logo);if(m&&m.logo)lg.src=m.logo}document.title=m&&m.n?m.n:'Entreno a medida';
   const p=document.querySelector('#pesi');if(p)p.innerHTML=PESI}
 const nombreApp=()=>S.id&&S.id.marca&&S.id.marca.n||'Entreno a medida';
