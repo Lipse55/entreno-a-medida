@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entreno a medida</title>
+<meta name="claude:search" content="App de entrenamiento con un muñeco animado que muestra cada ejercicio y el ángulo correcto. Se elige la zona del cuerpo y arma la rutina, o se carga la propia con texto o foto. Revisa la postura sobre una foto o video. Guarda medidas y metas, genera un plan semanal, explica máquinas de gimnasio por foto y tiene una mancuernita asistente que responde preguntas. Incluye calculadora y diario de calorías por gramos, búsqueda o foto del plato, menú semanal, recetas, lista de compras y presupuesto. Estética deportiva en negro y blanco con fotos de gimnasio y acento lima.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b0b0b"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<meta name="description" content="Rutinas animadas, cámara en vivo que te corrige la postura, calorías y plan semanal. Gratis y sin instalar nada.">
+<meta property="og:title" content="Entreno a medida"><meta property="og:description" content="Rutinas animadas, cámara que te corrige la postura, calorías y plan semanal."><meta property="og:image" content="https://lipse55.github.io/entreno-a-medida/portada.jpg"><meta property="og:url" content="https://lipse55.github.io/entreno-a-medida/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"></head><body>
+<header id="top"><button id="bk" aria-label="Volver">←</button><b id="ttl">Entreno a medida</b><button id="who" aria-label="Cambiar muñeco"></button></header>
+<main id="app"><noscript>Esta app necesita JavaScript.</noscript></main>
+<div id="sheet" hidden></div><div id="msg" role="status"></div>
+<script src="muneco.js"></script><script src="ejercicios.js"></script><script src="maquinas.js"></script><script src="comidas.js"></script><script src="alimentos.js"></script><script src="app.js"></script><script src="camara.js"></script><script src="calorias.js"></script><script src="plan.js"></script><script src="pesi.js"></script><script>show("home",null,1);if(!S.plan&&!(S.med||[]).length)setTimeout(()=>pesi("¡Hola! Soy Pesi. Tocame si necesitás ayuda.",1),1500)</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body></html>
